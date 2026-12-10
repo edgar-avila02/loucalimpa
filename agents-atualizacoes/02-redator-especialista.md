@@ -59,6 +59,9 @@ Para artigos comerciais, cada produto auditado (seja mantido ou substituído) DE
 </div>
 ```
 
+> 🚫 **REGRA INEGOCIÁVEL DE CONVERSÃO (ZERO LINKS DE ARTIGOS NA DESCRIÇÃO DO PRODUTO):**
+> Dentro da área de descrição do produto (`.product_description` / card `.wp-block-afpb-review-style-one`) é **TERMINANTEMENTE PROIBIDO** inserir links internos para outros artigos do blog (ex: reviews, guias ou comparativos). Esse espaço é focado exclusivamente em conversão: mantenha ali apenas texto limpo e/ou Pretty Links de afiliado do próprio produto. Toda linkagem interna editorial para outros artigos deve ficar **fora dos cards de produto** (introdução, guia de compra, comparativos gerais, FAQ ou conclusão).
+
 ---
 
 ## 📋 Regras de Execução do Redator

@@ -36,7 +36,9 @@ function processContent(html) {
     // Converte imagens externas (Amazon, Supabase) que foram baixadas para /images/external/
     .replace(/https?:\/\/(?:m\.media-amazon\.com|btgaizddojvvnbwxdags\.supabase\.co)[^"'\s>]+\/([^"'\s>]+\.(?:jpg|jpeg|png|webp|gif))/gi, '/images/external/$1')
     // Remove scripts desnecessários que o WordPress injetava
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    // Envolve tabelas editoriais em container responsivo estilizado (sem afetar blocos 8l-affiliate-block já envolvidos)
+    .replace(/(<table\b(?![^>]*style=)[\s\S]*?<\/table>)/gi, '<div class="article-table-wrap">$1</div>');
 }
 
 const cleanHtml = type === 'redirect' ? '' : processContent(data.content);

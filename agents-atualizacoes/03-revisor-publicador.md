@@ -30,6 +30,7 @@ Antes de liberar o artigo, o Agente 03 executa a conferência técnica:
 1. **1ª Imagem Principal Oficial da Amazon:** Confirme que a tag `<img>` dentro de `.product_photo` está apontando para uma URL de imagem válida da Amazon (`https://m.media-amazon.com/images/I/...`) ou arquivo local baixado, sem links quebrados.
 2. **Tag de Afiliado Ativa:** Confirme que todos os botões `.afpb__btn` e menções de compra possuem a tag de afiliado comissionada do projeto: `tag=[TAG_AFILIADO_AMAZON]` (ou redirecionamento com barra final `/[slug]/` registrado em `src/data/pretty-links.csv`).
 3. **Disponibilidade Confirmada:** Certifique-se de que nenhum modelo recomendado está fora de linha ou com anúncio inativo.
+4. **Zero Links de Artigos nas Descrições de Produtos:** Confirme que dentro de `.product_description` (cards `.wp-block-afpb-review-style-one`) não existe **nenhum** link interno apontando para outros artigos do blog. Links editoriais devem ficar apenas fora dos cards de produto para não desviar o leitor do botão de compra.
 
 ---
 
@@ -75,8 +76,9 @@ As meta tags são calibradas estritamente a partir do tema central e da H1 do ar
 | **10** | **Seção de Conclusão Obrigatória** | Seção `## Conclusão: ...` presente ao final, orientando a decisão de compra por perfil | [ ] OK |
 | **11** | **Legibilidade (Parágrafos de 2 a 3 linhas)** | Parágrafos curtos mantendo média de 2 a 3 linhas (sem blocos grandes) | [ ] OK |
 | **12** | **Atualização da Data de Publicação** | `pubDate` atualizada para a data do dia atual (`YYYY-MM-DD`) junto com `modDate` | [ ] OK |
+| **13** | **Zero Links de Artigos nos Cards de Produto** | Nenhum link editorial interno para outros artigos dentro de `.product_description` (apenas fora dos cards) | [ ] OK |
 
-> ⚠️ **Regra Bloqueante:** Se qualquer um dos 12 itens falhar (inclusive manter data de publicação antiga, parágrafos muito grandes, vídeo quebrado ou ausência de conclusão), o arquivo NÃO pode ser liberado até a devida correção.
+> ⚠️ **Regra Bloqueante:** Se qualquer um dos 13 itens falhar (inclusive links de artigos dentro da descrição de produtos, manter data de publicação antiga, parágrafos muito grandes, vídeo quebrado ou ausência de conclusão), o arquivo NÃO pode ser liberado até a devida correção.
 
 ---
 

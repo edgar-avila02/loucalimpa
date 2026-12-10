@@ -94,6 +94,8 @@ Todo link de **produto** mencionado no corpo do texto (introdução, comparativo
   `**[Brastemp 14 Serviços BLF14](/brastemp-blf14/)**` (abre na mesma aba e perde `rel="nofollow noopener"`)
 - ❌ **Errado (Nome seco de produto apontando para artigo em vez de Pretty Link):**
   `a [Midea 14 Serviços](/lava-loucas-midea-14-servico-e-boa/) limpa melhor panelas` (sempre use o Pretty Link no nome do produto e cite o artigo com âncora editorial clara).
+- ❌ **Errado (Link de artigo dentro da descrição de um produto / `.product_description`):**
+  É **TERMINANTEMENTE PROIBIDO** colocar links internos para outros artigos do blog dentro da descrição individual dos produtos nos cards. Mantenha toda a linkagem interna editorial fora dos blocos de produto (introdução, guia de compra, comparativos gerais, FAQ e conclusão) para proteger a taxa de clique no botão de compra.
 
 ---
 
