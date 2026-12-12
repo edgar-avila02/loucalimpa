@@ -83,7 +83,7 @@ export const posts = postsRaw.map(post => {
     author: 'Giovanna Harumi',
     isSticky: Boolean(post.sticky)
   };
-});
+}).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 // Processa as páginas institucionais
 export const pages = pagesRaw.map(p => ({
