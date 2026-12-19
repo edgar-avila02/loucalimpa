@@ -1,7 +1,7 @@
 [
   {
     "id": 4,
-    "count": 29,
+    "count": 30,
     "description": "Aqui você encontrará respostas para as principais questões relacionadas ao funcionamento das lava-louças e esclarecerá as principais dúvidas do mercado.",
     "link": "https://loucalimpa.com/duvidas/",
     "name": "Dúvidas",
@@ -136,7 +136,7 @@
   },
   {
     "id": 1,
-    "count": 1,
+    "count": 0,
     "description": "",
     "link": "https://loucalimpa.com/uncategorized/",
     "name": "Uncategorized",
