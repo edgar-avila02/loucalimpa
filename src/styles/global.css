@@ -7,11 +7,23 @@
   /* Brand Palette - Água Pura, Eficiência & Tecnologia */
   --color-primary: #0284c7;             /* Ocean 600 - Azul Água Fresca */
   --color-primary-dark: #0369a1;        /* Ocean 700 */
+  --color-primary-hover: #0369a1;       /* Ocean 700 Hover */
   --color-primary-light: #e0f2fe;       /* Ice Blue 100 */
   --color-primary-border: #bae6fd;      /* Ice Blue 200 */
   --color-primary-gradient: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
   --color-primary-soft: #f0f9ff;
   --color-primary-glow: rgba(2, 132, 199, 0.25);
+
+  /* Estados Semânticos (Prós, Contras e Gradientes de Seção) */
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --hero-gradient: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
+  --hero-border: #e0f2fe;
+  --footer-gradient: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
 
   /* Acentos de Alta Conversão */
   --color-accent-orange: #ea580c;       /* Laranja Vivo para Ações e Cupons */
@@ -1530,10 +1542,14 @@ button {
   min-width: 190px;
 }
 
-.content-body .table-product-thumb {
+.content-body .table-product-thumb,
+.content-body .table-product-cell img {
   width: 48px !important;
   height: 48px !important;
-  min-width: 48px;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  margin: 0 !important;
   object-fit: contain !important;
   background: #ffffff;
   border: 1px solid var(--color-border);
@@ -1559,10 +1575,13 @@ button {
 }
 
 @media (max-width: 640px) {
-  .content-body .table-product-thumb {
+  .content-body .table-product-thumb,
+  .content-body .table-product-cell img {
     width: 40px !important;
     height: 40px !important;
-    min-width: 40px;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
   }
   .content-body .table-product-cell {
     min-width: 160px;
@@ -1948,6 +1967,9 @@ button {
     grid-template-columns: 1fr !important;
     padding: 18px !important;
     gap: 16px !important;
+  }
+  .wp-block-afpb-review-style-one .product_description {
+    text-align: left !important;
   }
   .wp-block-afpb-review-style-one > .afpb__btn {
     width: 90% !important;
@@ -3599,7 +3621,8 @@ div[class*="8l-affiliate-block"] tr:hover td {
   color: var(--color-slate-900);
 }
 
-.author-badge-verified {
+.author-badge-verified,
+.author-chip-info .author-badge-verified {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3612,7 +3635,7 @@ div[class*="8l-affiliate-block"] tr:hover td {
   font-weight: 900;
 }
 
-.author-chip-info span {
+.author-chip-info > span {
   font-size: 0.8rem;
   color: var(--color-slate-500);
   display: block;
