@@ -77,6 +77,7 @@ As meta tags são calibradas estritamente a partir do tema central e da H1 do ar
 | **11** | **Legibilidade (Parágrafos de 2 a 3 linhas)** | Parágrafos curtos mantendo média de 2 a 3 linhas (sem blocos grandes) | [ ] OK |
 | **12** | **Atualização da Data de Publicação** | `pubDate` atualizada para a data do dia atual (`YYYY-MM-DD`) junto com `modDate` | [ ] OK |
 | **13** | **Zero Links de Artigos nos Cards de Produto** | Nenhum link editorial interno para outros artigos dentro de `.product_description` (apenas fora dos cards) | [ ] OK |
+| **14** | **Negrito Moderado & Zero Negrito em Links** | Zero tags `<strong>`/`<b>` dentro ou envolvendo links `<a>`; negrito moderado no texto (4 a 10 termos curtos por artigo, sem poluição visual nem frases inteiras em negrito) | [ ] OK |
 
 > ⚠️ **Regra Bloqueante:** Se qualquer um dos 13 itens falhar (inclusive links de artigos dentro da descrição de produtos, manter data de publicação antiga, parágrafos muito grandes, vídeo quebrado ou ausência de conclusão), o arquivo NÃO pode ser liberado até a devida correção.
 

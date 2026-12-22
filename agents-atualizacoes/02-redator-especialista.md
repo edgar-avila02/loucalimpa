@@ -83,7 +83,8 @@ Para artigos comerciais, cada produto auditado (seja mantido ou substituído) DE
 ### 2. Meta Obrigatória de Volume (+20% a +30% de Palavras)
 * O Agente 02 deve monitorar a contagem de palavras durante a redação.
 * O post deve obrigatoriamente atingir o intervalo de **+20% a +30% de palavras acima da média do Top 5**.
-* 🚫 **Proibido Encher Linguiça e Vícios de Pontuação de IA:**
+* 🚫 **Proibido Encher Linguiça, Excesso de Negrito e Vícios de Pontuação de IA:**
+  * **Negrito moderado nos textos e ZERO negrito em links (`<a>`):** Pode usar negrito (`<strong>`) com **moderação** no corpo do texto (cerca de **4 a 10 destaques curtos** por artigo, no máximo 1 por parágrafo ou rótulos curtos de listas, jamais frases inteiras) para facilitar a leitura dinâmica. **EVITE / NUNCA** coloque negrito (`<strong>`, `<b>`, `**...**`) dentro ou envolvendo **links (`<a href="...">`)**, nem em links de produtos nas tabelas, cards ou texto corrido.
   * **Zero travessões (`—`, `–`) ou traços (` - `) desnecessários no meio das frases:** o uso recorrente de travessões como pausa é marca registrada de texto robótico de IA. Prefira vírgulas, ponto final, dois-pontos e `"a"` em intervalos numéricos (ex: `8 a 14 serviços`, `9 a 14 litros`), mantendo hífen apenas em palavras compostas oficiais (`custo-benefício`, `lava-louças`, `pré-lavagem`, `pós-venda`).
   * O volume adicional deve ser preenchido com **Ganho de Informação Real**:
   * Desempenho prático na remoção de gordura pesada, travessas engorduradas e panelas com resíduos secos;

@@ -1339,7 +1339,7 @@ button {
   color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-weight: 600;
+  font-weight: 400;
   transition: color var(--transition-fast);
 }
 
@@ -1502,7 +1502,7 @@ button {
 
 .content-body .article-table-wrap tbody td:first-child,
 .content-body > table tbody td:first-child {
-  font-weight: 700;
+  font-weight: 400;
   color: var(--color-text-main);
 }
 
@@ -1510,7 +1510,7 @@ button {
 .content-body > table td a {
   color: var(--color-primary-dark);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 400;
   white-space: nowrap;
 }
 

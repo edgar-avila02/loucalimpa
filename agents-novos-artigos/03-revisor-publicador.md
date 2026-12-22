@@ -90,6 +90,7 @@ Antes de gravar o arquivo no projeto, execute as seguintes checagens obrigatóri
 | **10. Legibilidade (2 a 3 linhas)** | Parágrafos curtos com média de 2 a 3 linhas (sem blocos grandes) | [ ] Sim / [ ] Não |
 | **11. Pretty Links & Redirects (Botões + Texto)** | 100% dos links de produtos (botões `.afpb__btn` e texto corrido) em HTML `<a href="/[slug]/" target="_blank" rel="nofollow noopener">`, cadastrados no CSV/redirects e aprovados em `node scripts/verify-pretty-links.js` (0 erros) | [ ] Sim / [ ] Não |
 | **12. Zero Links de Artigos nos Cards de Produto** | Nenhum link editorial interno para outros artigos dentro das descrições de produtos (`.product_description`) | [ ] Sim / [ ] Não |
+| **13. Negrito Moderado & Zero Negrito em Links** | Nenhuma tag `<strong>`/`<b>` dentro ou envolvendo links `<a>`; negrito moderado no texto (4 a 10 termos curtos por artigo, sem frases inteiras nem excesso visual) | [ ] Sim / [ ] Não |
 
 > ⚠️ Se qualquer item falhar, corrija antes de realizar a gravação local.
 

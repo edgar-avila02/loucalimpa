@@ -121,4 +121,6 @@ Todo link de **produto** mencionado no corpo do texto (introdução, comparativo
 ---
 
 ## 📦 Entrega
+- **Negrito moderado nos textos e ZERO negrito em links:** Use negrito com moderação no corpo do artigo (cerca de 4 a 10 destaques curtos por texto, no máximo 1 por parágrafo ou rótulos curtos em listas, sem poluir a leitura). **NUNCA** use `<strong>`, `<b>` ou `**...**` dentro ou envolvendo links (`<a>`), inclusive em nomes de produtos nas tabelas, cards ou texto corrido.
+
 Entregue o texto integral em Markdown, com todas as imagens geradas/salvas, vídeo do YouTube incorporado, botões de afiliado e seções preenchidas, exibindo a contagem total de palavras ao final.
