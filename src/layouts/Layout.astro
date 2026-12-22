@@ -51,19 +51,39 @@ const pageTitle = title.includes('Louça Limpa') || title.length >= 45 ? title :
     <link rel="dns-prefetch" href="https://web-sdk.smartlook.com" />
 
     <!-- Modern Web Fonts: Plus Jakarta Sans & Inter com carregamento não-bloqueante -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
     </noscript>
 
-    <!-- Google Tag (gtag.js) - Analytics & Search Console -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-WV3PJ9JW"></script>
+    <!-- Google Tag (gtag.js) - Carregamento diferido para liberar o caminho crítico mobile -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'GT-WV3PJ9JW');
+
+      (function() {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=GT-WV3PJ9JW';
+          document.head.appendChild(s);
+        }
+        ['pointerdown', 'touchstart', 'mousemove', 'scroll', 'keydown'].forEach(function(evt) {
+          window.addEventListener(evt, loadGtag, { passive: true, once: true });
+        });
+        window.addEventListener('load', function() {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(function() { setTimeout(loadGtag, 3500); });
+          } else {
+            setTimeout(loadGtag, 4000);
+          }
+        }, { once: true });
+      })();
     </script>
 
     <!-- Smartlook Web SDK (carregamento sob demanda/idle para liberar o thread principal) -->

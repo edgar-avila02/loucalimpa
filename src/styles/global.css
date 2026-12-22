@@ -236,7 +236,7 @@ button {
 .logo-brand-sub {
   font-size: 0.675rem;
   font-weight: 700;
-  color: var(--color-slate-400);
+  color: #475569;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -541,12 +541,14 @@ button {
   justify-content: center;
   padding: 4.5rem 1rem 1rem;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .search-modal.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -2470,7 +2472,7 @@ div[class*="8l-affiliate-block"] tr:hover td {
 .champion-score {
   font-size: 0.85rem;
   font-weight: 800;
-  color: var(--color-accent-amber);
+  color: #b45309;
 }
 
 .champion-badge-spec {
@@ -2478,7 +2480,7 @@ div[class*="8l-affiliate-block"] tr:hover td {
   font-weight: 700;
   padding: 0.2rem 0.5rem;
   background-color: var(--color-primary-light);
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   border-radius: var(--radius-sm);
 }
 
@@ -2504,7 +2506,7 @@ div[class*="8l-affiliate-block"] tr:hover td {
   text-align: center;
   padding: 0.65rem 1rem;
   background-color: #ffffff;
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   border: 1px solid var(--color-primary-border);
   border-radius: var(--radius-full);
   font-family: var(--font-heading);
@@ -2515,9 +2517,9 @@ div[class*="8l-affiliate-block"] tr:hover td {
 }
 
 .champion-cta:hover {
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: #ffffff;
-  border-color: var(--color-primary);
+  border-color: var(--color-primary-dark);
   box-shadow: var(--shadow-glow);
 }
 
@@ -2543,7 +2545,7 @@ div[class*="8l-affiliate-block"] tr:hover td {
   gap: 0.35rem;
   padding: 0.35rem 0.85rem;
   background-color: var(--color-primary-light);
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   border-radius: var(--radius-full);
   font-size: 0.8rem;
   font-weight: 800;

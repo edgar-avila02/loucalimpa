@@ -5,6 +5,7 @@ export default defineConfig({
   site: 'https://loucalimpa.com',
   trailingSlash: 'always',
   build: {
-    format: 'directory'
+    format: 'directory',
+    inlineStylesheets: 'always'
   }
 });

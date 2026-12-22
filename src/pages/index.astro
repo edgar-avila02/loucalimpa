@@ -51,7 +51,7 @@ const champions = [
   title="Louça Limpa - Simplifique sua vida doméstica agora mesmo!"
   description="Leia nossas avaliações e encontre a lava-louças perfeita para você. Simplifique suas tarefas diárias."
   canonicalPath="/"
-  preloadImage="/images/icone-maquina.webp"
+  preloadImage="/images/posts/thumbnails/melhor-lava-loucas.webp"
 >
   <!-- 1. Hero Split Grid Moderno (Inspirado no Melhores Fones) -->
   <section class="hero-modern" aria-label="Apresentação do Louça Limpa">
@@ -197,9 +197,10 @@ const champions = [
                 src={champ.thumb} 
                 alt={champ.title} 
                 class="champion-thumb" 
-                width="300" 
-                height="180" 
+                width="400" 
+                height="250" 
                 loading="lazy" 
+                decoding="async"
               />
             </div>
             <div class="champion-body">
@@ -249,7 +250,7 @@ const champions = [
           const categoryType = (post.primaryCategory?.slug || '').includes('melhor') ? 'melhores' : 'duvidas';
           return (
             <div class="post-grid-item" data-category={categoryType}>
-              <PostCard post={post} isFirst={idx === 0} />
+              <PostCard post={post} isFirst={false} />
             </div>
           );
         })}

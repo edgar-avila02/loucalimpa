@@ -117,7 +117,7 @@ const searchItems = posts.map(p => ({
 </header>
 
 <!-- Modal de Busca Instantânea Client-Side -->
-<div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true">
+<div id="search-modal" class="search-modal" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Pesquisar no Louça Limpa">
   <div class="search-modal-backdrop" id="search-backdrop"></div>
   
   <div class="search-modal-container">
@@ -189,8 +189,12 @@ const searchItems = posts.map(p => ({
   const countBadge = document.getElementById('search-count');
   const quickTags = document.querySelectorAll('.search-quick-tag');
 
+  let lastFocusedElement = null;
+
   function openSearchModal() {
     if (!modal) return;
+    lastFocusedElement = document.activeElement;
+    modal.removeAttribute('inert');
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -200,9 +204,16 @@ const searchItems = posts.map(p => ({
 
   function closeSearchModal() {
     if (!modal) return;
+    if (document.activeElement && modal.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('inert', '');
     document.body.style.overflow = '';
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
   }
 
   if (openDesktop) openDesktop.addEventListener('click', openSearchModal);
@@ -250,35 +261,90 @@ const searchItems = posts.map(p => ({
       countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'resultado encontrado' : 'guias encontrados'}`;
     }
 
+    resultsContainer.textContent = '';
+
     if (filtered.length === 0) {
-      resultsContainer.innerHTML = `
-        <div class="search-empty-state">
-          <p>Nenhuma lava-louça ou artigo encontrado para "<strong>${query}</strong>".</p>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 8px;">Tente buscar por "10 serviços", "8 serviços", "painel", "sabão" ou "Brastemp".</p>
-        </div>
-      `;
+      const emptyBox = document.createElement('div');
+      emptyBox.className = 'search-empty-state';
+
+      const msgP = document.createElement('p');
+      msgP.append('Nenhuma lava-louça ou artigo encontrado para "');
+      const strongEl = document.createElement('strong');
+      strongEl.textContent = query;
+      msgP.append(strongEl, '".');
+
+      const hintP = document.createElement('p');
+      hintP.style.fontSize = '0.85rem';
+      hintP.style.color = '#475569';
+      hintP.style.marginTop = '8px';
+      hintP.textContent = 'Tente buscar por "10 serviços", "8 serviços", "painel", "sabão" ou "Brastemp".';
+
+      emptyBox.append(msgP, hintP);
+      resultsContainer.appendChild(emptyBox);
       return;
     }
 
-    resultsContainer.innerHTML = filtered.map(item => {
+    const fragment = document.createDocumentFragment();
+    const svgNS = 'http://www.w3.org/2000/svg';
+
+    filtered.forEach(item => {
       const isRanking = normalizeText(item.category).includes('melhor');
       const badgeClass = isRanking ? 'badge-melhores' : 'badge-duvida';
-      return `
-        <a href="/${item.slug}/" class="search-result-item">
-          <img src="${item.thumbnail}" alt="${item.title}" class="search-result-thumb" width="56" height="56" loading="lazy" />
-          <div class="search-result-info">
-            <div class="search-result-top">
-              <span class="search-result-badge ${badgeClass}">${item.category}</span>
-            </div>
-            <h4 class="search-result-title">${item.title}</h4>
-            <p class="search-result-desc">${item.excerpt || 'Veja a avaliação completa e os testes práticos.'}</p>
-          </div>
-          <svg class="search-result-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </a>
-      `;
-    }).join('');
+
+      const link = document.createElement('a');
+      link.setAttribute('href', '/' + item.slug + '/');
+      link.className = 'search-result-item';
+
+      const img = document.createElement('img');
+      img.src = item.thumbnail;
+      img.alt = item.title;
+      img.className = 'search-result-thumb';
+      img.width = 56;
+      img.height = 56;
+      img.loading = 'lazy';
+
+      const info = document.createElement('div');
+      info.className = 'search-result-info';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'search-result-top';
+
+      const badge = document.createElement('span');
+      badge.className = 'search-result-badge ' + badgeClass;
+      badge.textContent = item.category;
+      topRow.appendChild(badge);
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'search-result-title';
+      titleEl.textContent = item.title;
+
+      const descEl = document.createElement('p');
+      descEl.className = 'search-result-desc';
+      descEl.textContent = item.excerpt || 'Veja a avaliação completa e os testes práticos.';
+
+      info.append(topRow, titleEl, descEl);
+
+      const arrowSvg = document.createElementNS(svgNS, 'svg');
+      arrowSvg.setAttribute('class', 'search-result-arrow');
+      arrowSvg.setAttribute('width', '18');
+      arrowSvg.setAttribute('height', '18');
+      arrowSvg.setAttribute('viewBox', '0 0 24 24');
+      arrowSvg.setAttribute('fill', 'none');
+      arrowSvg.setAttribute('stroke', 'currentColor');
+      arrowSvg.setAttribute('stroke-width', '2');
+      arrowSvg.setAttribute('stroke-linecap', 'round');
+      arrowSvg.setAttribute('stroke-linejoin', 'round');
+      arrowSvg.setAttribute('aria-hidden', 'true');
+
+      const polyline = document.createElementNS(svgNS, 'polyline');
+      polyline.setAttribute('points', '9 18 15 12 9 6');
+      arrowSvg.appendChild(polyline);
+
+      link.append(img, info, arrowSvg);
+      fragment.appendChild(link);
+    });
+
+    resultsContainer.appendChild(fragment);
   }
 
   // Input de pesquisa
